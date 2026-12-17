@@ -156,6 +156,11 @@ File abrirArquivoBMP(
 
 bool inicializarMicroSD() {
 
+    SD.end();
+    SPI.end();
+    pinMode(PIN_MICROSD_CS, OUTPUT);
+    digitalWrite(PIN_MICROSD_CS, HIGH);
+
     // Configura os pinos da comunicacao SPI
     SPI.begin(
         PIN_MICROSD_SCK,
@@ -165,9 +170,9 @@ bool inicializarMicroSD() {
     );
 
     // Inicializa o cartao
-    if (!SD.begin(PIN_MICROSD_CS, SPI)) {
+    if (!SD.begin(PIN_MICROSD_CS, SPI, FREQUENCIA_MICROSD_HZ, "/sd", 5, false)) {
         return false;
     }
 
-    return true;
+    return SD.cardType() != CARD_NONE;
 }

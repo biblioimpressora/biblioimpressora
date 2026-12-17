@@ -27,6 +27,9 @@ constexpr uint8_t PIN_MICROSD_MOSI = 11; //MOSI: envia dados da ESP32 para o car
 constexpr uint8_t PIN_MICROSD_SCK = 12; //SCK: fornece o sinal de sincronização.
 constexpr uint8_t PIN_MICROSD_MISO = 13; //MISO: recebe dados do cartão.
 
+// Frequencia validada no ESP32-S3 com o modulo do projeto.
+constexpr uint32_t FREQUENCIA_MICROSD_HZ = 400000;
+
 // ==============================
 // PINOS DO RELOGIO RTC
 // ==============================

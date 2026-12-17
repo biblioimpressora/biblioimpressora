@@ -81,3 +81,32 @@ A definição da licença do software está pendente de alinhamento com a coorde
 ## Participantes e parcerias
 
 Projeto de extensão do **Instituto Federal de Educação, Ciência e Tecnologia Sul-rio-grandense (IFSul), Câmpus Camaquã**, desenvolvido em parceria com a **Biblioteca Municipal de Camaquã** e a **Casa do Poeta Camaquense**.
+
+
+## Teste do microSD no ESP32-S3
+
+Abra `codigo/DiagnosticoMicroSD/DiagnosticoMicroSD.ino` na Arduino IDE.
+Selecione **ESP32S3 Dev Module**, a porta da placa e **USB CDC On Boot: Enabled**
+quando usar a USB nativa. Abra o Monitor Serial a **115200 baud**.
+O teste usa apenas SD, SPI e FS, incluidos no pacote ESP32 da Espressif.
+Validado com o pacote **4.0.0**, USB Mode **Hardware CDC and JTAG**.
+
+| Modulo microSD | ESP32-S3 |
+|---|---|
+| 3V3 | 3V3 |
+| GND | GND |
+| CS | GPIO 10 |
+| MOSI | GPIO 11 |
+| CLK/SCK | GPIO 12 |
+| MISO | GPIO 13 |
+
+A alimentacao indicada corresponde ao modulo com entrada 3V3 usado no teste.
+O SPI opera a **400 kHz**, tambem configurados no programa principal.
+O diagnostico monta o cartao sem formatacao automatica, lista a raiz, cria
+um arquivo com nome livre, verifica escrita, anexacao e leitura e remove
+apenas esse arquivo temporario. Envie **t** pela serial para repetir.
+
+Validado em bancada em 17/12/2026: cartao de 14772 MB, montagem em 82 ms
+e verificacao de escrita e leitura concluida. A falha anterior de resposta
+ao CMD0 desapareceu apos refazer a solda dos conectores. Esse resultado
+valida o microSD isoladamente; a integracao completa ainda precisa de teste.
